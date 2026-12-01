@@ -1,0 +1,608 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SnapVibe AI v4 Pro — Food & Skincare AI</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background: #070b14;
+      color: #f8fafc;
+      background-image:
+        radial-gradient(at 0% 0%, rgba(56, 189, 248, 0.14) 0px, transparent 50%),
+        radial-gradient(at 100% 0%, rgba(16, 185, 129, 0.12) 0px, transparent 50%);
+    }
+    .card {
+      background: rgba(15, 23, 42, 0.75);
+      backdrop-filter: blur(16px);
+      border: 1px solid rgba(148, 163, 184, 0.14);
+    }
+    .loader {
+      border: 3px solid rgba(255, 255, 255, 0.2);
+      border-top: 3px solid #0f172a;
+      border-radius: 50%;
+      width: 20px;
+      height: 20px;
+      animation: spin 0.75s linear infinite;
+    }
+    @keyframes spin { to { transform: rotate(360deg); } }
+  </style>
+</head>
+<body class="min-h-screen pb-16">
+
+  <!-- Top Navbar (Clean Pro Version — No API Key Box Needed!) -->
+  <nav class="sticky top-0 z-30 border-b border-slate-800/80 bg-slate-950/85 backdrop-blur-md">
+    <div class="max-w-6xl mx-auto px-4 py-3.5 flex flex-wrap items-center justify-between gap-3">
+      <div class="flex items-center gap-2.5">
+        <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-sky-400 to-emerald-400 flex items-center justify-center text-slate-950 font-extrabold text-lg">
+          S
+        </div>
+        <div>
+          <span class="text-lg font-extrabold tracking-tight text-white">SnapVibe <span class="text-sky-400">AI</span></span>
+          <span class="ml-2 text-[10px] uppercase tracking-wider font-bold bg-emerald-500/15 text-emerald-400 px-2 py-0.5 rounded-full">v4 Pro</span>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-2">
+        <select id="modelSelect" onchange="localStorage.setItem('snapvibe_gemini_model', this.value)" class="bg-slate-900 border border-slate-700 text-xs text-slate-200 rounded-xl px-3 py-2 focus:outline-none focus:border-sky-400">
+          <option value="gemini-2.5-flash">Gemini 2.5 Flash (Fast)</option>
+          <option value="gemini-2.5-pro">Gemini 2.5 Pro (Advanced)</option>
+          <option value="gemini-3-flash-preview">Gemini 3 Flash (Preview)</option>
+        </select>
+      </div>
+    </div>
+  </nav>
+
+  <main class="max-w-6xl mx-auto px-4 pt-6 space-y-6">
+
+    <!-- Mode Switcher -->
+    <div class="grid grid-cols-2 gap-3 card p-2 rounded-2xl">
+      <button id="tabFood" onclick="switchMode('food')" class="py-3 rounded-xl font-bold text-sm transition bg-white text-slate-950 shadow">
+        🍔 Food Calorie & Goal AI
+      </button>
+      <button id="tabSkin" onclick="switchMode('skin')" class="py-3 rounded-xl font-bold text-sm transition text-slate-300 hover:bg-slate-800/80">
+        ✨ Skin & Product Catalog AI
+      </button>
+    </div>
+
+    <!-- FOOD-ONLY SECTION -->
+    <section id="foodProfileSection" class="space-y-4">
+      <div class="card rounded-2xl p-5 space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <h2 class="text-sm font-bold text-white">🎯 Your Personal Body Profile & Goal</h2>
+            <p class="text-[11px] text-slate-400">Apni details set karo — AI tumhari exact daily calorie limit aur diet advice calculate karega.</p>
+          </div>
+          <button onclick="saveUserProfile()" class="bg-emerald-400 hover:bg-emerald-300 text-slate-950 font-bold text-xs px-4 py-2 rounded-xl transition">
+            Update Goal & Limit
+          </button>
+        </div>
+
+        <div class="grid grid-cols-2 md:grid-cols-4 gap-3">
+          <div>
+            <label class="block text-[11px] text-slate-400 mb-1">Age (Years)</label>
+            <input type="number" id="userAge" value="16" min="10" max="90" class="w-full bg-slate-900 border border-slate-700 text-xs text-white rounded-xl px-3 py-2 focus:outline-none focus:border-sky-400" />
+          </div>
+          <div>
+            <label class="block text-[11px] text-slate-400 mb-1">Height (cm)</label>
+            <input type="number" id="userHeight" value="170" min="100" max="230" class="w-full bg-slate-900 border border-slate-700 text-xs text-white rounded-xl px-3 py-2 focus:outline-none focus:border-sky-400" />
+          </div>
+          <div>
+            <label class="block text-[11px] text-slate-400 mb-1">Weight (kg)</label>
+            <input type="number" id="userWeight" value="55" min="25" max="200" class="w-full bg-slate-900 border border-slate-700 text-xs text-white rounded-xl px-3 py-2 focus:outline-none focus:border-sky-400" />
+          </div>
+          <div>
+            <label class="block text-[11px] text-slate-400 mb-1">Primary Goal</label>
+            <select id="userGoal" class="w-full bg-slate-900 border border-slate-700 text-xs text-white rounded-xl px-3 py-2 focus:outline-none focus:border-sky-400">
+              <option value="weight_gain">Weight Gain (Bulk)</option>
+              <option value="height_growth">Height & Growth Nutrition</option>
+              <option value="weight_loss">Weight Loss (Fat Burn)</option>
+              <option value="stay_fit">Stay Fit (Maintain)</option>
+            </select>
+          </div>
+        </div>
+      </div>
+
+      <!-- Daily Calorie Tracker -->
+      <div class="card rounded-2xl p-5 flex flex-col md:flex-row md:items-center justify-between gap-4">
+        <div class="space-y-1">
+          <p class="text-xs uppercase tracking-wider text-slate-400 font-semibold">Today's Calorie Tracker</p>
+          <div class="flex items-baseline gap-2">
+            <span id="todayCalories" class="text-3xl font-extrabold text-white">0</span>
+            <span class="text-sm text-slate-400">/ <span id="dailyGoalDisplay">2,200</span> kcal limit</span>
+          </div>
+        </div>
+        <div class="flex-1 max-w-lg space-y-2">
+          <div class="w-full h-3.5 bg-slate-800 rounded-full overflow-hidden">
+            <div id="calorieBar" class="h-full bg-gradient-to-r from-sky-400 to-emerald-400 transition-all duration-500" style="width: 0%"></div>
+          </div>
+          <div class="flex justify-between text-xs text-slate-400">
+            <span id="scanCountLabel">0 meals logged today</span>
+            <button onclick="resetTodayLog()" class="text-rose-400 hover:underline font-semibold">Reset Day</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Over-Limit Warning -->
+      <div id="overLimitWarning" class="hidden bg-rose-500/20 border border-rose-500/50 text-rose-200 p-4 rounded-2xl text-xs font-semibold flex items-center gap-3">
+        <span class="text-xl">🚨</span>
+        <span id="overLimitText">Warning: Tumne apni daily calorie limit cross kar li hai!</span>
+      </div>
+    </section>
+
+    <!-- Main Scanner Workspace -->
+    <section class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+      <!-- Left: Upload Panel -->
+      <div class="lg:col-span-4 card rounded-2xl p-5 space-y-4 h-fit">
+        <p id="modeDesc" class="text-xs text-slate-300 leading-relaxed">
+          Khane ki photo upload karo. AI har ingredient ki calories, sabse high-calorie item, aur tumhare goal ke hisab se advice dega.
+        </p>
+
+        <label for="imageInput" class="flex flex-col items-center justify-center border-2 border-dashed border-slate-700 hover:border-sky-400 rounded-2xl p-6 cursor-pointer transition bg-slate-900/50 min-h-[210px]">
+          <input type="file" id="imageInput" accept="image/*" class="hidden" onchange="handleImageUpload(event)" />
+          <img id="imagePreview" class="hidden max-h-56 rounded-xl object-contain" />
+          <div id="uploadPlaceholder" class="text-center space-y-1.5">
+            <div class="text-3xl">📸</div>
+            <p class="text-sm font-bold text-sky-400">Tap to Upload Photo</p>
+            <p class="text-[11px] text-slate-400">JPG, PNG, WEBP supported</p>
+          </div>
+        </label>
+
+        <div>
+          <label id="noteLabel" class="block text-[11px] font-semibold text-slate-400 mb-1.5">
+            Optional Note (Portion size / Details):
+          </label>
+          <input
+            type="text"
+            id="extraNote"
+            placeholder="e.g. 2 roti, 1 bowl paneer..."
+            class="w-full bg-slate-900 border border-slate-700 text-xs text-white rounded-xl px-3.5 py-2.5 focus:outline-none focus:border-sky-400"
+          />
+        </div>
+
+        <button
+          id="analyzeBtn"
+          onclick="analyzeImage()"
+          class="w-full py-3.5 rounded-xl font-extrabold text-sm text-slate-950 bg-gradient-to-r from-sky-400 to-emerald-400 hover:brightness-110 transition flex items-center justify-center gap-2"
+        >
+          <span>⚡ Scan Now</span>
+        </button>
+
+        <div id="statusBox" class="hidden p-3.5 rounded-xl text-xs font-medium"></div>
+      </div>
+
+      <!-- Right: Results Panel -->
+      <div class="lg:col-span-8 space-y-4">
+        <div id="emptyState" class="card rounded-2xl p-12 text-center space-y-2 border-dashed">
+          <div class="text-4xl">🧠</div>
+          <h3 class="text-base font-bold text-white">Ready to Analyze</h3>
+          <p class="text-xs text-slate-400 max-w-sm mx-auto">
+            Left side mein photo upload karo aur Scan Now dabao. Detailed AI breakdown yahan dikhega.
+          </p>
+        </div>
+
+        <div id="resultContainer" class="hidden space-y-4"></div>
+      </div>
+    </section>
+
+  </main>
+
+  <script>
+    let currentMode = 'food';
+
+    const tabState = {
+      food: { base64: null, mime: null, dataUrl: null, note: '', resultHtml: '' },
+      skin: { base64: null, mime: null, dataUrl: null, note: '', resultHtml: '' }
+    };
+
+    window.onload = () => {
+      const savedModel = localStorage.getItem('snapvibe_gemini_model');
+      if (savedModel) document.getElementById('modelSelect').value = savedModel;
+      loadUserProfile();
+      updateCalorieUI();
+    };
+
+    function calculateDailyGoal(age, height, weight, goal) {
+      const bmr = (10 * weight) + (6.25 * height) - (5 * age) + 5;
+      let tdee = Math.round(bmr * 1.45);
+      if (goal === 'weight_gain') tdee += 400;
+      else if (goal === 'height_growth') tdee += 250;
+      else if (goal === 'weight_loss') tdee -= 400;
+      return Math.max(1200, tdee);
+    }
+
+    function saveUserProfile() {
+      const age = Number(document.getElementById('userAge').value) || 16;
+      const height = Number(document.getElementById('userHeight').value) || 170;
+      const weight = Number(document.getElementById('userWeight').value) || 55;
+      const goal = document.getElementById('userGoal').value;
+      const dailyLimit = calculateDailyGoal(age, height, weight, goal);
+
+      localStorage.setItem('snapvibe_profile', JSON.stringify({ age, height, weight, goal, dailyLimit }));
+      updateCalorieUI();
+      showStatus(`✅ Profile Updated! Daily limit: ${dailyLimit} kcal`, 'success');
+    }
+
+    function loadUserProfile() {
+      const saved = JSON.parse(localStorage.getItem('snapvibe_profile') || 'null');
+      if (saved) {
+        document.getElementById('userAge').value = saved.age;
+        document.getElementById('userHeight').value = saved.height;
+        document.getElementById('userWeight').value = saved.weight;
+        document.getElementById('userGoal').value = saved.goal;
+      } else {
+        saveUserProfile();
+      }
+    }
+
+    function getProfile() {
+      return JSON.parse(localStorage.getItem('snapvibe_profile')) || {
+        age: 16, height: 170, weight: 55, goal: 'weight_gain', dailyLimit: 2200
+      };
+    }
+
+    function switchMode(mode) {
+      tabState[currentMode].note = document.getElementById('extraNote').value;
+      currentMode = mode;
+
+      const tabFood = document.getElementById('tabFood');
+      const tabSkin = document.getElementById('tabSkin');
+      const foodProfileSection = document.getElementById('foodProfileSection');
+      const desc = document.getElementById('modeDesc');
+      const noteLabel = document.getElementById('noteLabel');
+      const extraNote = document.getElementById('extraNote');
+
+      if (mode === 'food') {
+        tabFood.className = 'py-3 rounded-xl font-bold text-sm transition bg-white text-slate-950 shadow';
+        tabSkin.className = 'py-3 rounded-xl font-bold text-sm transition text-slate-300 hover:bg-slate-800/80';
+        foodProfileSection.classList.remove('hidden');
+        desc.innerText = 'Khane ki photo upload karo. AI har ingredient ki calories, sabse high-calorie item, aur tumhare goal ke hisab se advice dega.';
+        noteLabel.innerText = 'Optional Note (Portion size / Details):';
+        extraNote.placeholder = 'e.g. 2 roti, 1 bowl paneer...';
+      } else {
+        tabSkin.className = 'py-3 rounded-xl font-bold text-sm transition bg-emerald-400 text-slate-950 shadow';
+        tabFood.className = 'py-3 rounded-xl font-bold text-sm transition text-slate-300 hover:bg-slate-800/80';
+        foodProfileSection.classList.add('hidden');
+        desc.innerText = 'Clear skin photo upload karo. AI 6 affordable Indian & global products suggest karega — real product photos, ratings, aur buying links ke saath.';
+        noteLabel.innerText = 'Optional Note (Skin type / Budget):';
+        extraNote.placeholder = 'e.g. Oily skin, pimples, budget under ₹500...';
+      }
+
+      const active = tabState[mode];
+      extraNote.value = active.note || '';
+      document.getElementById('imageInput').value = '';
+      document.getElementById('statusBox').classList.add('hidden');
+
+      const preview = document.getElementById('imagePreview');
+      const placeholder = document.getElementById('uploadPlaceholder');
+      if (active.dataUrl) {
+        preview.src = active.dataUrl;
+        preview.classList.remove('hidden');
+        placeholder.classList.add('hidden');
+      } else {
+        preview.src = '';
+        preview.classList.add('hidden');
+        placeholder.classList.remove('hidden');
+      }
+
+      const resultContainer = document.getElementById('resultContainer');
+      const emptyState = document.getElementById('emptyState');
+      if (active.resultHtml) {
+        resultContainer.innerHTML = active.resultHtml;
+        resultContainer.classList.remove('hidden');
+        emptyState.classList.add('hidden');
+      } else {
+        resultContainer.innerHTML = '';
+        resultContainer.classList.add('hidden');
+        emptyState.classList.remove('hidden');
+      }
+    }
+
+    function handleImageUpload(event) {
+      const file = event.target.files[0];
+      if (!file) return;
+
+      const reader = new FileReader();
+      reader.onload = (e) => {
+        const dataUrl = e.target.result;
+        const parts = dataUrl.split(',');
+        tabState[currentMode].dataUrl = dataUrl;
+        tabState[currentMode].mime = parts[0].match(/:(.*?);/)[1];
+        tabState[currentMode].base64 = parts[1];
+
+        const preview = document.getElementById('imagePreview');
+        preview.src = dataUrl;
+        preview.classList.remove('hidden');
+        document.getElementById('uploadPlaceholder').classList.add('hidden');
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function showStatus(message, type = 'info') {
+      const box = document.getElementById('statusBox');
+      box.classList.remove('hidden', 'bg-red-500/20', 'text-red-300', 'bg-emerald-500/20', 'text-emerald-300', 'bg-sky-500/20', 'text-sky-300');
+      if (type === 'error') box.classList.add('bg-red-500/20', 'text-red-300');
+      else if (type === 'success') box.classList.add('bg-emerald-500/20', 'text-emerald-300');
+      else box.classList.add('bg-sky-500/20', 'text-sky-300');
+      box.innerHTML = message;
+    }
+
+    async function analyzeImage() {
+      const model = document.getElementById('modelSelect').value;
+      const active = tabState[currentMode];
+
+      if (!active.base64) return showStatus('❌ Pehle is tab ke liye photo upload karo.', 'error');
+
+      const extraNote = document.getElementById('extraNote').value.trim();
+      const profile = getProfile();
+      const btn = document.getElementById('analyzeBtn');
+
+      btn.disabled = true;
+      btn.innerHTML = '<div class="loader"></div><span>Analyzing...</span>';
+      showStatus(`Scanning with ${model} via Secure Backend...`, 'info');
+
+      const prompt = currentMode === 'food'
+        ? `You are a precision nutritionist AI. Analyze the food in this image.
+           User Profile: Age ${profile.age}, Height ${profile.height}cm, Weight ${profile.weight}kg, Goal: ${profile.goal}, Daily Calorie Limit: ${profile.dailyLimit} kcal.
+           User Note: "${extraNote || 'None'}".
+           Return ONLY valid JSON:
+           {
+             "foodName": "Dish Name",
+             "caloriesNumber": 480,
+             "servingEstimate": "e.g. 1 full plate",
+             "macros": { "protein": "20g", "carbs": "58g", "fat": "16g", "fiber": "7g" },
+             "healthScore": "8/10",
+             "highestCalorieIngredient": { "name": "Item name", "calories": 220, "reason": "Why it has the highest calories" },
+             "ingredientsBreakdown": [
+               { "name": "Ingredient 1", "portion": "e.g. 2 pieces", "calories": 220 },
+               { "name": "Ingredient 2", "portion": "e.g. 1 bowl", "calories": 150 }
+             ],
+             "goalAdvice": "Specific advice in Hinglish/English for their exact Age (${profile.age}), Height (${profile.height}cm), Weight (${profile.weight}kg), and Goal (${profile.goal})."
+           }`
+        : `You are a dermatologist-grade skincare product specialist AI. Analyze visible skin concerns in this image.
+           User Note: "${extraNote || 'None'}".
+           Recommend 6 real, popular, affordable skincare products from trusted Indian & global brands (The Derma Co, Minimalist, Simple, Cetaphil, Plum, CeraVe, Dot & Key, Neutrogena, Garnier) covering Cleanser, Serum, Moisturizer, Sunscreen, and Spot Treatment.
+           Use exact real product names so product photos can be matched accurately.
+           Return ONLY valid JSON:
+           {
+             "detectedConcerns": ["Concern 1", "Concern 2"],
+             "estimatedSkinType": "e.g. Oily & Acne-Prone",
+             "routineSummary": "Short morning & night routine",
+             "products": [
+               {
+                 "category": "Cleanser",
+                 "brand": "The Derma Co",
+                 "name": "1% Salicylic Acid Gel Face Wash",
+                 "rating": "4.5",
+                 "reviews": "14.2k",
+                 "keyIngredient": "1% Salicylic Acid",
+                 "priceRange": "₹269 - ₹299",
+                 "whyItWorks": "Unclogs pores and reduces active pimples",
+                 "bestOfferTip": "Often B1G1 on Derma Co site or 15% off on Nykaa"
+               }
+             ],
+             "disclaimer": "AI guidance only. Consult a dermatologist for severe acne."
+           }`;
+
+      try {
+        // Secure Backend Call — No API Key exposed in Frontend!
+        const response = await fetch('/api/analyze', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            prompt,
+            mimeType: active.mime,
+            base64: active.base64,
+            model
+          })
+        });
+
+        const data = await response.json();
+        if (!response.ok) throw new Error(data.error || 'Server Error. Check VS Code terminal.');
+
+        let rawText = data.candidates?.[0]?.content?.parts?.[0]?.text || '';
+        rawText = rawText.replace(/```json|```/g, '').trim();
+        const parsed = JSON.parse(rawText);
+
+        document.getElementById('statusBox').classList.add('hidden');
+        document.getElementById('emptyState').classList.add('hidden');
+
+        if (currentMode === 'food') {
+          logCalories(Number(parsed.caloriesNumber) || 0);
+          renderFoodResult(parsed);
+        } else {
+          renderSkinResult(parsed);
+        }
+      } catch (err) {
+        showStatus(`❌ ${err.message}`, 'error');
+      } finally {
+        btn.disabled = false;
+        btn.innerHTML = '<span>⚡ Scan Now</span>';
+      }
+    }
+
+    function logCalories(kcal) {
+      const current = Number(localStorage.getItem('snapvibe_today_kcal') || 0);
+      const count = Number(localStorage.getItem('snapvibe_today_count') || 0);
+      localStorage.setItem('snapvibe_today_kcal', current + kcal);
+      localStorage.setItem('snapvibe_today_count', count + 1);
+      updateCalorieUI();
+    }
+
+    function resetTodayLog() {
+      localStorage.setItem('snapvibe_today_kcal', 0);
+      localStorage.setItem('snapvibe_today_count', 0);
+      updateCalorieUI();
+    }
+
+    function updateCalorieUI() {
+      const profile = getProfile();
+      const kcal = Number(localStorage.getItem('snapvibe_today_kcal') || 0);
+      const count = Number(localStorage.getItem('snapvibe_today_count') || 0);
+      const limit = profile.dailyLimit || 2200;
+      const percent = Math.min((kcal / limit) * 100, 100);
+
+      document.getElementById('todayCalories').innerText = kcal.toLocaleString();
+      document.getElementById('dailyGoalDisplay').innerText = limit.toLocaleString();
+      document.getElementById('scanCountLabel').innerText = `${count} meal${count === 1 ? '' : 's'} logged today`;
+
+      const bar = document.getElementById('calorieBar');
+      const warning = document.getElementById('overLimitWarning');
+      bar.style.width = `${percent}%`;
+
+      if (kcal > limit) {
+        bar.className = 'h-full bg-gradient-to-r from-rose-500 to-red-600 transition-all duration-500';
+        warning.classList.remove('hidden');
+        document.getElementById('overLimitText').innerText = `Warning: Tumne apni ${limit} kcal limit se ${kcal - limit} kcal zyada kha liya hai!`;
+      } else {
+        bar.className = 'h-full bg-gradient-to-r from-sky-400 to-emerald-400 transition-all duration-500';
+        warning.classList.add('hidden');
+      }
+    }
+
+    function renderFoodResult(data) {
+      const highestName = data.highestCalorieIngredient?.name?.toLowerCase() || '';
+      const ingredientsRows = (data.ingredientsBreakdown || []).map(item => {
+        const isHigh = item.name.toLowerCase() === highestName;
+        return `
+          <div class="flex items-center justify-between p-3 rounded-xl ${isHigh ? 'bg-rose-500/15 border border-rose-500/40' : 'bg-slate-900/80 border border-slate-800'}">
+            <div>
+              <span class="text-xs font-bold text-white">${item.name}</span>
+              ${isHigh ? '<span class="ml-2 text-[10px] font-bold bg-rose-500 text-white px-2 py-0.5 rounded-full">Highest Calories</span>' : ''}
+              <p class="text-[11px] text-slate-400">${item.portion}</p>
+            </div>
+            <div class="text-sm font-extrabold ${isHigh ? 'text-rose-400' : 'text-sky-400'}">${item.calories} kcal</div>
+          </div>
+        `;
+      }).join('');
+
+      const html = `
+        <div class="card p-6 rounded-2xl space-y-5">
+          <div class="flex items-start justify-between gap-4 border-b border-slate-800 pb-4">
+            <div>
+              <span class="text-[11px] font-bold uppercase tracking-wider text-emerald-400">Logged to Daily Tracker</span>
+              <h2 class="text-2xl font-extrabold text-white mt-0.5">${data.foodName}</h2>
+              <p class="text-xs text-slate-400">Serving: ${data.servingEstimate}</p>
+            </div>
+            <div class="text-right">
+              <div class="text-3xl font-extrabold text-sky-400">${data.caloriesNumber} <span class="text-sm font-semibold">kcal</span></div>
+              <div class="text-xs font-bold text-emerald-400">Health Score: ${data.healthScore}</div>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+            <div class="bg-slate-900/90 border border-slate-800 p-3 rounded-xl text-center">
+              <div class="text-[11px] text-slate-400">Protein</div>
+              <div class="text-lg font-extrabold text-emerald-400">${data.macros.protein}</div>
+            </div>
+            <div class="bg-slate-900/90 border border-slate-800 p-3 rounded-xl text-center">
+              <div class="text-[11px] text-slate-400">Carbs</div>
+              <div class="text-lg font-extrabold text-amber-400">${data.macros.carbs}</div>
+            </div>
+            <div class="bg-slate-900/90 border border-slate-800 p-3 rounded-xl text-center">
+              <div class="text-[11px] text-slate-400">Fat</div>
+              <div class="text-lg font-extrabold text-rose-400">${data.macros.fat}</div>
+            </div>
+            <div class="bg-slate-900/90 border border-slate-800 p-3 rounded-xl text-center">
+              <div class="text-[11px] text-slate-400">Fiber</div>
+              <div class="text-lg font-extrabold text-sky-400">${data.macros.fiber}</div>
+            </div>
+          </div>
+
+          <div class="space-y-2">
+            <h3 class="text-xs font-bold uppercase tracking-wider text-slate-300">Ingredient-by-Ingredient Calorie Breakdown</h3>
+            <div class="space-y-2">${ingredientsRows}</div>
+          </div>
+
+          <div class="bg-emerald-500/10 border border-emerald-500/25 p-4 rounded-xl text-xs text-emerald-200 leading-relaxed">
+            <strong>🎯 Personalized Advice:</strong> ${data.goalAdvice}
+          </div>
+        </div>
+      `;
+
+      tabState.food.resultHtml = html;
+      const container = document.getElementById('resultContainer');
+      container.innerHTML = html;
+      container.classList.remove('hidden');
+    }
+
+    function renderSkinResult(data) {
+      const cards = (data.products || []).map(p => {
+        const q = encodeURIComponent(`${p.brand} ${p.name}`);
+        const imgUrl = `https://tse2.mm.bing.net/th?q=${encodeURIComponent(p.brand + ' ' + p.name + ' skincare product bottle')}&w=360&h=360&c=7&rs=1&p=0`;
+
+        return `
+          <div class="bg-slate-900/90 border border-slate-800 rounded-2xl overflow-hidden flex flex-col justify-between group hover:border-sky-500/40 transition">
+            <div class="relative bg-white h-48 flex items-center justify-center p-4 overflow-hidden">
+              <img
+                src="${imgUrl}"
+                alt="${p.brand} ${p.name}"
+                loading="lazy"
+                onerror="this.onerror=null; this.src='https://placehold.co/300x300/0f172a/38bdf8?text=${encodeURIComponent(p.brand)}';"
+                class="max-h-full max-w-full object-contain group-hover:scale-105 transition duration-300"
+              />
+              <span class="absolute top-2.5 left-2.5 text-[10px] font-bold uppercase tracking-wider bg-slate-950/85 text-emerald-400 px-2.5 py-1 rounded-full">
+                ${p.category}
+              </span>
+              <span class="absolute top-2.5 right-2.5 text-xs font-extrabold bg-slate-950/85 text-amber-400 px-2 py-1 rounded-lg">
+                ★ ${p.rating || '4.4'}
+              </span>
+            </div>
+
+            <div class="p-4 space-y-2 flex-1">
+              <div class="flex items-start justify-between gap-2">
+                <div>
+                  <div class="text-[11px] font-bold text-sky-400 uppercase tracking-wide">${p.brand}</div>
+                  <h4 class="text-sm font-bold text-white leading-snug">${p.name}</h4>
+                </div>
+                <span class="shrink-0 text-xs font-bold bg-sky-500/15 text-sky-300 px-2 py-1 rounded-lg">${p.priceRange}</span>
+              </div>
+              <p class="text-[11px] text-slate-400"><strong>Active:</strong> ${p.keyIngredient} • (${p.reviews || '5k+'} reviews)</p>
+              <p class="text-xs text-slate-300">${p.whyItWorks}</p>
+              <p class="text-[11px] text-amber-300 bg-amber-500/10 p-2 rounded-lg">🏷️ ${p.bestOfferTip}</p>
+            </div>
+
+            <div class="px-4 pb-4 grid grid-cols-3 gap-1.5">
+              <a href="https://www.amazon.in/s?k=${q}" target="_blank" class="text-center text-[11px] font-bold bg-amber-400 hover:bg-amber-300 text-slate-950 py-2 rounded-lg transition">Amazon</a>
+              <a href="https://www.nykaa.com/search/result/?q=${q}" target="_blank" class="text-center text-[11px] font-bold bg-pink-500 hover:bg-pink-400 text-white py-2 rounded-lg transition">Nykaa</a>
+              <a href="https://www.flipkart.com/search?q=${q}" target="_blank" class="text-center text-[11px] font-bold bg-blue-500 hover:bg-blue-400 text-white py-2 rounded-lg transition">Flipkart</a>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      const html = `
+        <div class="card p-6 rounded-2xl space-y-5">
+          <div class="flex flex-wrap items-center justify-between gap-3 border-b border-slate-800 pb-4">
+            <div>
+              <h2 class="text-xl font-extrabold text-white">Skin Analysis & Product Catalog</h2>
+              <p class="text-xs text-slate-400">Skin Type: <span class="text-emerald-400 font-bold">${data.estimatedSkinType}</span></p>
+            </div>
+            <div class="flex flex-wrap gap-1.5">
+              ${(data.detectedConcerns || []).map(c => `<span class="bg-rose-500/15 text-rose-300 text-xs font-semibold px-2.5 py-1 rounded-full">${c}</span>`).join('')}
+            </div>
+          </div>
+
+          <div class="bg-sky-500/10 border border-sky-500/25 p-4 rounded-xl text-xs text-sky-200 leading-relaxed">
+            <strong>📋 Suggested Routine:</strong> ${data.routineSummary}
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            ${cards}
+          </div>
+
+          <p class="text-[11px] text-slate-400 italic">⚠️ ${data.disclaimer}</p>
+        </div>
+      `;
+
+      tabState.skin.resultHtml = html;
+      const container = document.getElementById('resultContainer');
+      container.innerHTML = html;
+      container.classList.remove('hidden');
+    }
+  </script>
+</body>
+</html>
