@@ -3,20 +3,36 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>SnapVibe AI v4 Pro — Food & Skincare AI</title>
+
+  <!-- SEO Meta Tags -->
+  <title>SnapVibe AI — Free AI Calorie Counter, Diet Planner & Skincare Advisor</title>
+  <meta name="description" content="SnapVibe AI is a free AI-powered food calorie scanner, personalized age-based diet planner, and skincare product advisor with Indian & global product recommendations." />
+  <meta name="keywords" content="AI calorie counter, Indian food calorie scanner, skincare product advisor, free diet planner, age based skin routine, SnapVibe AI" />
+  <meta name="author" content="SnapVibe AI" />
+  <meta name="robots" content="index, follow" />
+
+  <!-- Open Graph / Social Share Preview (WhatsApp, Instagram, LinkedIn) -->
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://snapvibeai.onrender.com/" />
+  <meta property="og:title" content="SnapVibe AI — Free AI Calorie Counter & Skincare Advisor" />
+  <meta property="og:description" content="Scan your food for instant calories, get an age-based diet plan, and discover the best skincare routine & products with AI." />
+
+  <!-- Custom SVG Web Favicon (Browser Tab & Google Logo) -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%2338bdf8'/%3E%3Cstop offset='100%25' stop-color='%2310b981'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='url(%23g)'/%3E%3Cpath d='M20 22c0-4 5-7 12-7s12 3 12 7c0 6-12 7-12 12s12 6 12 12c0 4-5 7-12 7s-12-3-12-7' fill='none' stroke='%23020617' stroke-width='6' stroke-linecap='round'/%3E%3Ccircle cx='46' cy='18' r='4' fill='%23020617'/%3E%3C/svg%3E" />
+
   <script src="https://cdn.tailwindcss.com"></script>
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <style>
     body {
       font-family: 'Plus Jakarta Sans', sans-serif;
-      background: #070b14;
+      background: #060913;
       color: #f8fafc;
       background-image:
         radial-gradient(at 0% 0%, rgba(56, 189, 248, 0.14) 0px, transparent 50%),
         radial-gradient(at 100% 0%, rgba(16, 185, 129, 0.12) 0px, transparent 50%);
     }
     .card {
-      background: rgba(15, 23, 42, 0.75);
+      background: rgba(15, 23, 42, 0.78);
       backdrop-filter: blur(16px);
       border: 1px solid rgba(148, 163, 184, 0.14);
     }
@@ -31,53 +47,61 @@
     @keyframes spin { to { transform: rotate(360deg); } }
   </style>
 </head>
-<body class="min-h-screen pb-16">
+<body class="min-h-screen flex flex-col">
 
-  <!-- Top Navbar (Clean Pro Version — No API Key Box Needed!) -->
+  <!-- Clean Branded Navbar (No Gemini Flash Bar) -->
   <nav class="sticky top-0 z-30 border-b border-slate-800/80 bg-slate-950/85 backdrop-blur-md">
-    <div class="max-w-6xl mx-auto px-4 py-3.5 flex flex-wrap items-center justify-between gap-3">
-      <div class="flex items-center gap-2.5">
-        <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-sky-400 to-emerald-400 flex items-center justify-center text-slate-950 font-extrabold text-lg">
-          S
+    <div class="max-w-6xl mx-auto px-4 py-3.5 flex items-center justify-between gap-3">
+      <div class="flex items-center gap-3">
+        <!-- Custom SVG Brand Logo -->
+        <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-sky-400 to-emerald-400 flex items-center justify-center shadow-lg shadow-sky-500/20">
+          <svg class="w-6 h-6 text-slate-950" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 3l1.8 4.2L18 9l-4.2 1.8L12 15l-1.8-4.2L6 9l4.2-1.8L12 3z"/>
+            <path d="M19 15l.9 2.1L22 18l-2.1.9L19 21l-.9-2.1L16 18l2.1-.9L19 15z"/>
+          </svg>
         </div>
         <div>
-          <span class="text-lg font-extrabold tracking-tight text-white">SnapVibe <span class="text-sky-400">AI</span></span>
-          <span class="ml-2 text-[10px] uppercase tracking-wider font-bold bg-emerald-500/15 text-emerald-400 px-2 py-0.5 rounded-full">v4 Pro</span>
+          <div class="flex items-center gap-2">
+            <span class="text-lg font-extrabold tracking-tight text-white">SnapVibe <span class="text-sky-400">AI</span></span>
+            <span class="text-[10px] uppercase tracking-wider font-bold bg-emerald-500/15 text-emerald-400 border border-emerald-500/30 px-2 py-0.5 rounded-full">Live</span>
+          </div>
+          <p class="text-[11px] text-slate-400 hidden sm:block">Smart Calorie Counter • Diet Planner • Skincare Advisor</p>
         </div>
       </div>
 
       <div class="flex items-center gap-2">
-        <select id="modelSelect" onchange="localStorage.setItem('snapvibe_gemini_model', this.value)" class="bg-slate-900 border border-slate-700 text-xs text-slate-200 rounded-xl px-3 py-2 focus:outline-none focus:border-sky-400">
-          <option value="gemini-2.5-flash">Gemini 2.5 Flash (Fast)</option>
-          <option value="gemini-2.5-pro">Gemini 2.5 Pro (Advanced)</option>
-          <option value="gemini-3-flash-preview">Gemini 3 Flash (Preview)</option>
-        </select>
+        <span class="text-[11px] font-semibold text-slate-300 bg-slate-900 border border-slate-800 px-3 py-1.5 rounded-xl">
+          ✨ 100% Free AI
+        </span>
       </div>
     </div>
   </nav>
 
-  <main class="max-w-6xl mx-auto px-4 pt-6 space-y-6">
+  <main class="max-w-6xl w-full mx-auto px-4 pt-6 pb-16 space-y-6 flex-1">
 
-    <!-- Mode Switcher -->
-    <div class="grid grid-cols-2 gap-3 card p-2 rounded-2xl">
-      <button id="tabFood" onclick="switchMode('food')" class="py-3 rounded-xl font-bold text-sm transition bg-white text-slate-950 shadow">
-        🍔 Food Calorie & Goal AI
+    <!-- 3-Tab Professional Mode Switcher -->
+    <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5 card p-2 rounded-2xl">
+      <button id="tabFood" onclick="switchMode('food')" class="py-3 px-4 rounded-xl font-bold text-sm transition bg-white text-slate-950 shadow">
+        🍔 Calorie Scanner
       </button>
-      <button id="tabSkin" onclick="switchMode('skin')" class="py-3 rounded-xl font-bold text-sm transition text-slate-300 hover:bg-slate-800/80">
-        ✨ Skin & Product Catalog AI
+      <button id="tabSkin" onclick="switchMode('skin')" class="py-3 px-4 rounded-xl font-bold text-sm transition text-slate-300 hover:bg-slate-800/80">
+        ✨ Skincare Advisor
+      </button>
+      <button id="tabPlanner" onclick="switchMode('planner')" class="py-3 px-4 rounded-xl font-bold text-sm transition text-slate-300 hover:bg-slate-800/80">
+        🤖 AI Auto Planner (Age-Based)
       </button>
     </div>
 
-    <!-- FOOD-ONLY SECTION -->
-    <section id="foodProfileSection" class="space-y-4">
+    <!-- PERSONAL PROFILE (Shared across Food, Skin & Auto Planner for Age-based accuracy) -->
+    <section id="profileSection" class="space-y-4">
       <div class="card rounded-2xl p-5 space-y-4">
         <div class="flex flex-wrap items-center justify-between gap-2">
           <div>
-            <h2 class="text-sm font-bold text-white">🎯 Your Personal Body Profile & Goal</h2>
-            <p class="text-[11px] text-slate-400">Apni details set karo — AI tumhari exact daily calorie limit aur diet advice calculate karega.</p>
+            <h2 class="text-sm font-bold text-white">🎯 Your Personal Profile (Age & Goal)</h2>
+            <p class="text-[11px] text-slate-400">Apni age, height, weight aur goal set karo — AI har result tumhari exact age ke hisaab se dega.</p>
           </div>
           <button onclick="saveUserProfile()" class="bg-emerald-400 hover:bg-emerald-300 text-slate-950 font-bold text-xs px-4 py-2 rounded-xl transition">
-            Update Goal & Limit
+            Save Profile
           </button>
         </div>
 
@@ -106,39 +130,40 @@
         </div>
       </div>
 
-      <!-- Daily Calorie Tracker -->
-      <div class="card rounded-2xl p-5 flex flex-col md:flex-row md:items-center justify-between gap-4">
-        <div class="space-y-1">
-          <p class="text-xs uppercase tracking-wider text-slate-400 font-semibold">Today's Calorie Tracker</p>
-          <div class="flex items-baseline gap-2">
-            <span id="todayCalories" class="text-3xl font-extrabold text-white">0</span>
-            <span class="text-sm text-slate-400">/ <span id="dailyGoalDisplay">2,200</span> kcal limit</span>
+      <!-- Daily Calorie Tracker (Visible only in Food Mode) -->
+      <div id="calorieTrackerBox" class="space-y-4">
+        <div class="card rounded-2xl p-5 flex flex-col md:flex-row md:items-center justify-between gap-4">
+          <div class="space-y-1">
+            <p class="text-xs uppercase tracking-wider text-slate-400 font-semibold">Today's Calorie Tracker</p>
+            <div class="flex items-baseline gap-2">
+              <span id="todayCalories" class="text-3xl font-extrabold text-white">0</span>
+              <span class="text-sm text-slate-400">/ <span id="dailyGoalDisplay">2,200</span> kcal limit</span>
+            </div>
+          </div>
+          <div class="flex-1 max-w-lg space-y-2">
+            <div class="w-full h-3.5 bg-slate-800 rounded-full overflow-hidden">
+              <div id="calorieBar" class="h-full bg-gradient-to-r from-sky-400 to-emerald-400 transition-all duration-500" style="width: 0%"></div>
+            </div>
+            <div class="flex justify-between text-xs text-slate-400">
+              <span id="scanCountLabel">0 meals logged today</span>
+              <button onclick="resetTodayLog()" class="text-rose-400 hover:underline font-semibold">Reset Day</button>
+            </div>
           </div>
         </div>
-        <div class="flex-1 max-w-lg space-y-2">
-          <div class="w-full h-3.5 bg-slate-800 rounded-full overflow-hidden">
-            <div id="calorieBar" class="h-full bg-gradient-to-r from-sky-400 to-emerald-400 transition-all duration-500" style="width: 0%"></div>
-          </div>
-          <div class="flex justify-between text-xs text-slate-400">
-            <span id="scanCountLabel">0 meals logged today</span>
-            <button onclick="resetTodayLog()" class="text-rose-400 hover:underline font-semibold">Reset Day</button>
-          </div>
-        </div>
-      </div>
 
-      <!-- Over-Limit Warning -->
-      <div id="overLimitWarning" class="hidden bg-rose-500/20 border border-rose-500/50 text-rose-200 p-4 rounded-2xl text-xs font-semibold flex items-center gap-3">
-        <span class="text-xl">🚨</span>
-        <span id="overLimitText">Warning: Tumne apni daily calorie limit cross kar li hai!</span>
+        <div id="overLimitWarning" class="hidden bg-rose-500/20 border border-rose-500/50 text-rose-200 p-4 rounded-2xl text-xs font-semibold flex items-center gap-3">
+          <span class="text-xl">🚨</span>
+          <span id="overLimitText">Warning: Tumne apni daily calorie limit cross kar li hai!</span>
+        </div>
       </div>
     </section>
 
-    <!-- Main Scanner Workspace -->
-    <section class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+    <!-- SCANNER WORKSPACE (Food & Skin Photo Modes) -->
+    <section id="scannerWorkspace" class="grid grid-cols-1 lg:grid-cols-12 gap-6">
       <!-- Left: Upload Panel -->
       <div class="lg:col-span-4 card rounded-2xl p-5 space-y-4 h-fit">
         <p id="modeDesc" class="text-xs text-slate-300 leading-relaxed">
-          Khane ki photo upload karo. AI har ingredient ki calories, sabse high-calorie item, aur tumhare goal ke hisab se advice dega.
+          Khane ki photo upload karo. AI har ingredient ki calories, sabse high-calorie item, aur tumhari age ke hisaab se advice dega.
         </p>
 
         <label for="imageInput" class="flex flex-col items-center justify-center border-2 border-dashed border-slate-700 hover:border-sky-400 rounded-2xl p-6 cursor-pointer transition bg-slate-900/50 min-h-[210px]">
@@ -188,9 +213,72 @@
       </div>
     </section>
 
+    <!-- AI AUTOMATED PLANNER WORKSPACE (Age-Based Diet Planner + Skin Routine) -->
+    <section id="plannerWorkspace" class="hidden space-y-6">
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <!-- Automated Diet Planner Card -->
+        <div class="card rounded-2xl p-6 space-y-4">
+          <div class="flex items-center gap-3">
+            <div class="w-11 h-11 rounded-xl bg-sky-500/15 text-sky-400 flex items-center justify-center text-2xl">🥗</div>
+            <div>
+              <h3 class="text-base font-extrabold text-white">AI Age-Based Diet Planner</h3>
+              <p class="text-xs text-slate-400">Tumhari Age, Weight aur Goal ke hisaab se full Indian daily diet plan.</p>
+            </div>
+          </div>
+          <div>
+            <label class="block text-[11px] text-slate-400 mb-1">Food Preference:</label>
+            <select id="dietPref" class="w-full bg-slate-900 border border-slate-700 text-xs text-white rounded-xl px-3 py-2.5 focus:outline-none focus:border-sky-400">
+              <option value="Vegetarian (Indian Home Food)">Vegetarian (Indian Home Food)</option>
+              <option value="Eggetarian (Veg + Eggs)">Eggetarian (Veg + Eggs)</option>
+              <option value="Non-Vegetarian">Non-Vegetarian</option>
+            </select>
+          </div>
+          <button id="dietPlanBtn" onclick="generateAutoPlan('diet')" class="w-full py-3 rounded-xl font-extrabold text-sm text-slate-950 bg-gradient-to-r from-sky-400 to-cyan-300 hover:brightness-110 transition flex items-center justify-center gap-2">
+            <span>⚡ Generate My Diet Plan</span>
+          </button>
+        </div>
+
+        <!-- Automated Skin Routine Card -->
+        <div class="card rounded-2xl p-6 space-y-4">
+          <div class="flex items-center gap-3">
+            <div class="w-11 h-11 rounded-xl bg-emerald-500/15 text-emerald-400 flex items-center justify-center text-2xl">🧴</div>
+            <div>
+              <h3 class="text-base font-extrabold text-white">AI Age-Based Skin Routine</h3>
+              <p class="text-xs text-slate-400">Tumhari Age aur Skin Type ke hisaab se Morning & Night routine.</p>
+            </div>
+          </div>
+          <div>
+            <label class="block text-[11px] text-slate-400 mb-1">Your Skin Type:</label>
+            <select id="skinTypePref" class="w-full bg-slate-900 border border-slate-700 text-xs text-white rounded-xl px-3 py-2.5 focus:outline-none focus:border-emerald-400">
+              <option value="Oily & Acne-Prone">Oily & Acne-Prone</option>
+              <option value="Dry & Flaky">Dry & Flaky</option>
+              <option value="Combination Skin">Combination Skin</option>
+              <option value="Normal / Sensitive">Normal / Sensitive</option>
+            </select>
+          </div>
+          <button id="skinPlanBtn" onclick="generateAutoPlan('skin_routine')" class="w-full py-3 rounded-xl font-extrabold text-sm text-slate-950 bg-gradient-to-r from-emerald-400 to-teal-300 hover:brightness-110 transition flex items-center justify-center gap-2">
+            <span>✨ Generate My Skin Routine</span>
+          </button>
+        </div>
+      </div>
+
+      <div id="plannerStatus" class="hidden p-3.5 rounded-xl text-xs font-medium"></div>
+      <div id="plannerResult" class="hidden space-y-4"></div>
+    </section>
+
   </main>
 
+  <!-- Clean Branded Footer -->
+  <footer class="border-t border-slate-800/80 bg-slate-950/60 py-6 text-center text-xs text-slate-400">
+    <p class="font-semibold text-slate-300">SnapVibe AI — Smart Calorie Counter, Diet Planner & Skincare Advisor</p>
+    <p class="mt-1 text-[11px] text-slate-500">AI-generated guidance for educational & wellness purposes. Consult a doctor for medical advice.</p>
+  </footer>
+
   <script>
+    const ACTIVE_MODEL = 'gemini-2.5-flash';
+    // 1x1 transparent PNG used for text-only AI Auto Planner calls so existing backend works seamlessly
+    const DUMMY_BASE64 = 'iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNkYAAAAAYAAjCB0C8AAAAASUVORK5CYII=';
+
     let currentMode = 'food';
 
     const tabState = {
@@ -199,8 +287,6 @@
     };
 
     window.onload = () => {
-      const savedModel = localStorage.getItem('snapvibe_gemini_model');
-      if (savedModel) document.getElementById('modelSelect').value = savedModel;
       loadUserProfile();
       updateCalorieUI();
     };
@@ -223,7 +309,7 @@
 
       localStorage.setItem('snapvibe_profile', JSON.stringify({ age, height, weight, goal, dailyLimit }));
       updateCalorieUI();
-      showStatus(`✅ Profile Updated! Daily limit: ${dailyLimit} kcal`, 'success');
+      showStatus(`✅ Profile Saved! Daily calorie target: ${dailyLimit} kcal`, 'success');
     }
 
     function loadUserProfile() {
@@ -245,28 +331,48 @@
     }
 
     function switchMode(mode) {
-      tabState[currentMode].note = document.getElementById('extraNote').value;
+      if (currentMode === 'food' || currentMode === 'skin') {
+        tabState[currentMode].note = document.getElementById('extraNote').value;
+      }
       currentMode = mode;
 
       const tabFood = document.getElementById('tabFood');
       const tabSkin = document.getElementById('tabSkin');
-      const foodProfileSection = document.getElementById('foodProfileSection');
+      const tabPlanner = document.getElementById('tabPlanner');
+      const calorieTrackerBox = document.getElementById('calorieTrackerBox');
+      const scannerWorkspace = document.getElementById('scannerWorkspace');
+      const plannerWorkspace = document.getElementById('plannerWorkspace');
+
+      const inactiveClass = 'py-3 px-4 rounded-xl font-bold text-sm transition text-slate-300 hover:bg-slate-800/80';
+      tabFood.className = inactiveClass;
+      tabSkin.className = inactiveClass;
+      tabPlanner.className = inactiveClass;
+
+      if (mode === 'planner') {
+        tabPlanner.className = 'py-3 px-4 rounded-xl font-bold text-sm transition bg-gradient-to-r from-sky-400 to-emerald-400 text-slate-950 shadow';
+        calorieTrackerBox.classList.add('hidden');
+        scannerWorkspace.classList.add('hidden');
+        plannerWorkspace.classList.remove('hidden');
+        return;
+      }
+
+      plannerWorkspace.classList.add('hidden');
+      scannerWorkspace.classList.remove('hidden');
+
       const desc = document.getElementById('modeDesc');
       const noteLabel = document.getElementById('noteLabel');
       const extraNote = document.getElementById('extraNote');
 
       if (mode === 'food') {
-        tabFood.className = 'py-3 rounded-xl font-bold text-sm transition bg-white text-slate-950 shadow';
-        tabSkin.className = 'py-3 rounded-xl font-bold text-sm transition text-slate-300 hover:bg-slate-800/80';
-        foodProfileSection.classList.remove('hidden');
-        desc.innerText = 'Khane ki photo upload karo. AI har ingredient ki calories, sabse high-calorie item, aur tumhare goal ke hisab se advice dega.';
+        tabFood.className = 'py-3 px-4 rounded-xl font-bold text-sm transition bg-white text-slate-950 shadow';
+        calorieTrackerBox.classList.remove('hidden');
+        desc.innerText = 'Khane ki photo upload karo. AI har ingredient ki calories, sabse high-calorie item, aur tumhari age ke hisaab se advice dega.';
         noteLabel.innerText = 'Optional Note (Portion size / Details):';
         extraNote.placeholder = 'e.g. 2 roti, 1 bowl paneer...';
       } else {
-        tabSkin.className = 'py-3 rounded-xl font-bold text-sm transition bg-emerald-400 text-slate-950 shadow';
-        tabFood.className = 'py-3 rounded-xl font-bold text-sm transition text-slate-300 hover:bg-slate-800/80';
-        foodProfileSection.classList.add('hidden');
-        desc.innerText = 'Clear skin photo upload karo. AI 6 affordable Indian & global products suggest karega — real product photos, ratings, aur buying links ke saath.';
+        tabSkin.className = 'py-3 px-4 rounded-xl font-bold text-sm transition bg-emerald-400 text-slate-950 shadow';
+        calorieTrackerBox.classList.add('hidden');
+        desc.innerText = 'Clear skin photo upload karo. AI tumhari age ke hisaab se 6 affordable Indian & global products aur routine suggest karega.';
         noteLabel.innerText = 'Optional Note (Skin type / Budget):';
         extraNote.placeholder = 'e.g. Oily skin, pimples, budget under ₹500...';
       }
@@ -321,8 +427,9 @@
       reader.readAsDataURL(file);
     }
 
-    function showStatus(message, type = 'info') {
-      const box = document.getElementById('statusBox');
+    function showStatus(message, type = 'info', targetId = 'statusBox') {
+      const box = document.getElementById(targetId);
+      if (!box) return;
       box.classList.remove('hidden', 'bg-red-500/20', 'text-red-300', 'bg-emerald-500/20', 'text-emerald-300', 'bg-sky-500/20', 'text-sky-300');
       if (type === 'error') box.classList.add('bg-red-500/20', 'text-red-300');
       else if (type === 'success') box.classList.add('bg-emerald-500/20', 'text-emerald-300');
@@ -331,10 +438,8 @@
     }
 
     async function analyzeImage() {
-      const model = document.getElementById('modelSelect').value;
       const active = tabState[currentMode];
-
-      if (!active.base64) return showStatus('❌ Pehle is tab ke liye photo upload karo.', 'error');
+      if (!active.base64) return showStatus('❌ Pehle photo upload karo.', 'error');
 
       const extraNote = document.getElementById('extraNote').value.trim();
       const profile = getProfile();
@@ -342,7 +447,7 @@
 
       btn.disabled = true;
       btn.innerHTML = '<div class="loader"></div><span>Analyzing...</span>';
-      showStatus(`Scanning with ${model} via Secure Backend...`, 'info');
+      showStatus('SnapVibe AI is analyzing your photo...', 'info');
 
       const prompt = currentMode === 'food'
         ? `You are a precision nutritionist AI. Analyze the food in this image.
@@ -357,20 +462,19 @@
              "healthScore": "8/10",
              "highestCalorieIngredient": { "name": "Item name", "calories": 220, "reason": "Why it has the highest calories" },
              "ingredientsBreakdown": [
-               { "name": "Ingredient 1", "portion": "e.g. 2 pieces", "calories": 220 },
-               { "name": "Ingredient 2", "portion": "e.g. 1 bowl", "calories": 150 }
+               { "name": "Ingredient 1", "portion": "e.g. 2 pieces", "calories": 220 }
              ],
              "goalAdvice": "Specific advice in Hinglish/English for their exact Age (${profile.age}), Height (${profile.height}cm), Weight (${profile.weight}kg), and Goal (${profile.goal})."
            }`
         : `You are a dermatologist-grade skincare product specialist AI. Analyze visible skin concerns in this image.
+           User Age: ${profile.age} years old. (Make sure all products & actives are strictly safe and suitable for a ${profile.age}-year-old).
            User Note: "${extraNote || 'None'}".
-           Recommend 6 real, popular, affordable skincare products from trusted Indian & global brands (The Derma Co, Minimalist, Simple, Cetaphil, Plum, CeraVe, Dot & Key, Neutrogena, Garnier) covering Cleanser, Serum, Moisturizer, Sunscreen, and Spot Treatment.
-           Use exact real product names so product photos can be matched accurately.
+           Recommend 6 real, popular, affordable skincare products from trusted Indian & global brands (The Derma Co, Minimalist, Simple, Cetaphil, Plum, CeraVe, Dot & Key, Neutrogena, Garnier).
            Return ONLY valid JSON:
            {
              "detectedConcerns": ["Concern 1", "Concern 2"],
              "estimatedSkinType": "e.g. Oily & Acne-Prone",
-             "routineSummary": "Short morning & night routine",
+             "routineSummary": "Age-appropriate morning & night routine for a ${profile.age}-year-old",
              "products": [
                {
                  "category": "Cleanser",
@@ -384,11 +488,10 @@
                  "bestOfferTip": "Often B1G1 on Derma Co site or 15% off on Nykaa"
                }
              ],
-             "disclaimer": "AI guidance only. Consult a dermatologist for severe acne."
+             "disclaimer": "AI guidance only. Consult a dermatologist for severe skin concerns."
            }`;
 
       try {
-        // Secure Backend Call — No API Key exposed in Frontend!
         const response = await fetch('/api/analyze', {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
@@ -396,12 +499,12 @@
             prompt,
             mimeType: active.mime,
             base64: active.base64,
-            model
+            model: ACTIVE_MODEL
           })
         });
 
         const data = await response.json();
-        if (!response.ok) throw new Error(data.error || 'Server Error. Check VS Code terminal.');
+        if (!response.ok) throw new Error(data.error || 'Server Error. Please try again.');
 
         let rawText = data.candidates?.[0]?.content?.parts?.[0]?.text || '';
         rawText = rawText.replace(/```json|```/g, '').trim();
@@ -421,6 +524,154 @@
       } finally {
         btn.disabled = false;
         btn.innerHTML = '<span>⚡ Scan Now</span>';
+      }
+    }
+
+    // NEW: Automated Age-Based Diet Planner & Skin Routine Generator
+    async function generateAutoPlan(type) {
+      const profile = getProfile();
+      const btnId = type === 'diet' ? 'dietPlanBtn' : 'skinPlanBtn';
+      const btn = document.getElementById(btnId);
+      const originalBtnHtml = btn.innerHTML;
+
+      btn.disabled = true;
+      btn.innerHTML = '<div class="loader"></div><span>Generating Plan...</span>';
+      showStatus('SnapVibe AI is building your personalized age-based plan...', 'info', 'plannerStatus');
+
+      let prompt = '';
+      if (type === 'diet') {
+        const dietPref = document.getElementById('dietPref').value;
+        prompt = `Ignore the blank image. You are an expert Indian nutritionist. Create a practical 1-day Indian diet plan.
+        User Profile: Age ${profile.age} years, Height ${profile.height}cm, Weight ${profile.weight}kg, Goal: ${profile.goal}, Daily Target: ${profile.dailyLimit} kcal, Preference: ${dietPref}.
+        Return ONLY valid JSON:
+        {
+          "title": "Personalized Indian Diet Plan (Age ${profile.age})",
+          "summary": "Short 2-line strategy in Hinglish/English for their exact age & goal",
+          "totalCalories": "${profile.dailyLimit} kcal",
+          "waterIntake": "e.g. 3 Liters/day",
+          "meals": [
+            { "time": "Breakfast (8:00 AM)", "items": "Specific Indian foods", "calories": "450 kcal", "benefit": "High protein start" },
+            { "time": "Lunch (1:30 PM)", "items": "Specific Indian foods", "calories": "650 kcal", "benefit": "Balanced carbs & protein" },
+            { "time": "Evening Snack (5:00 PM)", "items": "Specific Indian foods", "calories": "300 kcal", "benefit": "Energy boost" },
+            { "time": "Dinner (8:30 PM)", "items": "Specific Indian foods", "calories": "550 kcal", "benefit": "Light & recovery" }
+          ],
+          "proTip": "One actionable tip for a ${profile.age}-year-old."
+        }`;
+      } else {
+        const skinType = document.getElementById('skinTypePref').value;
+        prompt = `Ignore the blank image. You are a dermatologist AI. Create a safe, simple Morning & Night skincare routine.
+        User Profile: Age ${profile.age} years old, Skin Type: ${skinType}. Make sure ingredients are strictly age-appropriate (no harsh anti-aging retinol for teens).
+        Return ONLY valid JSON:
+        {
+          "title": "Age-Safe Skincare Routine (Age ${profile.age} • ${skinType})",
+          "summary": "Short 2-line skincare strategy for this age & skin type",
+          "morning": [
+            { "step": "Step 1: Cleanser", "detail": "What to use & why" },
+            { "step": "Step 2: Moisturizer", "detail": "What to use & why" },
+            { "step": "Step 3: Sunscreen", "detail": "SPF 50 PA++++" }
+          ],
+          "night": [
+            { "step": "Step 1: Gentle Wash", "detail": "Remove dirt & oil" },
+            { "step": "Step 2: Treatment / Serum", "detail": "Age-safe active ingredient" },
+            { "step": "Step 3: Night Moisturizer", "detail": "Barrier repair" }
+          ],
+          "avoid": "2 ingredients or habits to avoid at age ${profile.age}"
+        }`;
+      }
+
+      try {
+        const response = await fetch('/api/analyze', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            prompt,
+            mimeType: 'image/png',
+            base64: DUMMY_BASE64,
+            model: ACTIVE_MODEL
+          })
+        });
+
+        const data = await response.json();
+        if (!response.ok) throw new Error(data.error || 'Server Error');
+
+        let rawText = data.candidates?.[0]?.content?.parts?.[0]?.text || '';
+        rawText = rawText.replace(/```json|```/g, '').trim();
+        const parsed = JSON.parse(rawText);
+
+        document.getElementById('plannerStatus').classList.add('hidden');
+        const container = document.getElementById('plannerResult');
+
+        if (type === 'diet') {
+          container.innerHTML = `
+            <div class="card p-6 rounded-2xl space-y-5">
+              <div class="flex flex-wrap items-center justify-between gap-3 border-b border-slate-800 pb-4">
+                <div>
+                  <span class="text-[11px] font-bold uppercase tracking-wider text-sky-400">AI Automated Diet Plan</span>
+                  <h2 class="text-xl font-extrabold text-white mt-0.5">${parsed.title}</h2>
+                  <p class="text-xs text-slate-300 mt-1">${parsed.summary}</p>
+                </div>
+                <div class="flex gap-2">
+                  <span class="bg-sky-500/15 text-sky-300 text-xs font-bold px-3 py-1.5 rounded-xl">🔥 ${parsed.totalCalories}</span>
+                  <span class="bg-emerald-500/15 text-emerald-300 text-xs font-bold px-3 py-1.5 rounded-xl">💧 ${parsed.waterIntake}</span>
+                </div>
+              </div>
+              <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+                ${(parsed.meals || []).map(m => `
+                  <div class="bg-slate-900/90 border border-slate-800 p-4 rounded-xl space-y-1.5">
+                    <div class="flex justify-between items-center">
+                      <span class="text-xs font-bold text-sky-400">${m.time}</span>
+                      <span class="text-xs font-extrabold text-emerald-400">${m.calories}</span>
+                    </div>
+                    <p class="text-sm font-bold text-white">${m.items}</p>
+                    <p class="text-[11px] text-slate-400">${m.benefit}</p>
+                  </div>
+                `).join('')}
+              </div>
+              <div class="bg-emerald-500/10 border border-emerald-500/25 p-4 rounded-xl text-xs text-emerald-200">
+                <strong>💡 Pro Tip:</strong> ${parsed.proTip}
+              </div>
+            </div>
+          `;
+        } else {
+          container.innerHTML = `
+            <div class="card p-6 rounded-2xl space-y-5">
+              <div class="border-b border-slate-800 pb-4">
+                <span class="text-[11px] font-bold uppercase tracking-wider text-emerald-400">AI Automated Skincare Routine</span>
+                <h2 class="text-xl font-extrabold text-white mt-0.5">${parsed.title}</h2>
+                <p class="text-xs text-slate-300 mt-1">${parsed.summary}</p>
+              </div>
+              <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <div class="bg-slate-900/90 border border-slate-800 p-4 rounded-xl space-y-3">
+                  <h3 class="text-sm font-extrabold text-amber-400">☀️ Morning Routine (AM)</h3>
+                  ${(parsed.morning || []).map(s => `
+                    <div class="border-l-2 border-amber-400/50 pl-3">
+                      <p class="text-xs font-bold text-white">${s.step}</p>
+                      <p class="text-[11px] text-slate-400">${s.detail}</p>
+                    </div>
+                  `).join('')}
+                </div>
+                <div class="bg-slate-900/90 border border-slate-800 p-4 rounded-xl space-y-3">
+                  <h3 class="text-sm font-extrabold text-sky-400">🌙 Night Routine (PM)</h3>
+                  ${(parsed.night || []).map(s => `
+                    <div class="border-l-2 border-sky-400/50 pl-3">
+                      <p class="text-xs font-bold text-white">${s.step}</p>
+                      <p class="text-[11px] text-slate-400">${s.detail}</p>
+                    </div>
+                  `).join('')}
+                </div>
+              </div>
+              <div class="bg-rose-500/10 border border-rose-500/25 p-4 rounded-xl text-xs text-rose-200">
+                <strong>🚫 What to Avoid:</strong> ${parsed.avoid}
+              </div>
+            </div>
+          `;
+        }
+        container.classList.remove('hidden');
+      } catch (err) {
+        showStatus(`❌ ${err.message}`, 'error', 'plannerStatus');
+      } finally {
+        btn.disabled = false;
+        btn.innerHTML = originalBtnHtml;
       }
     }
 
