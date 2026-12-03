@@ -71,10 +71,10 @@
     <a href="#workspace" class="ml-2 text-orange-400 hover:text-orange-300 underline underline-offset-2 font-semibold">Launch App →</a>
   </div>
 
-  <!-- Clean Sticky Navbar -->
+  <!-- Clean Sticky Navbar with Google Sign In / Logout -->
   <nav class="sticky top-0 z-40 bg-[#FAF9F6]/85 backdrop-blur-md border-b border-stone-200/80">
-    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-3.5 flex items-center justify-between gap-4">
-      <a href="#" class="flex items-center gap-2.5 group">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-3.5 flex items-center justify-between gap-3">
+      <a href="#" class="flex items-center gap-2.5 group shrink-0">
         <div class="w-9 h-9 rounded-xl bg-[#111111] flex items-center justify-center shadow-sm group-hover:scale-105 transition">
           <svg class="w-5 h-5" viewBox="0 0 32 32" fill="none">
             <circle cx="15" cy="14.5" r="8" stroke="#FAF9F6" stroke-width="3"/>
@@ -84,9 +84,37 @@
         <span class="text-lg font-extrabold tracking-tight text-[#111111]">Carein<span class="text-orange-600">.ai</span></span>
       </a>
 
-      <div class="flex items-center gap-6">
-        <a href="#how-it-works" class="text-xs font-semibold text-stone-600 hover:text-[#111111] transition">How it Works</a>
-        <a href="#workspace" class="bg-[#111111] hover:bg-stone-800 text-white text-xs font-semibold px-4 py-2.5 rounded-full transition shadow-sm">
+      <div class="flex items-center gap-3 sm:gap-5">
+        <a href="#how-it-works" class="hidden sm:inline-block text-xs font-semibold text-stone-600 hover:text-[#111111] transition">How it Works</a>
+
+        <!-- Logged-Out State -->
+        <button
+          id="signInBtn"
+          onclick="signInWithGoogle()"
+          class="bg-white hover:bg-stone-100 text-[#111111] border border-stone-300 text-xs font-semibold px-3.5 py-2 rounded-full transition flex items-center gap-2 shadow-sm"
+        >
+          <svg class="w-3.5 h-3.5" viewBox="0 0 24 24">
+            <path fill="#4285F4" d="M23.49 12.27c0-.79-.07-1.54-.19-2.27H12v4.51h6.47c-.29 1.5-1.14 2.77-2.4 3.62v3.01h3.88c2.27-2.09 3.54-5.17 3.54-8.87z"/>
+            <path fill="#34A853" d="M12 24c3.24 0 5.95-1.08 7.93-2.91l-3.88-3.01c-1.08.72-2.45 1.16-4.05 1.16-3.12 0-5.77-2.11-6.72-4.96H1.26v3.1C3.22 21.3 7.28 24 12 24z"/>
+            <path fill="#FBBC05" d="M5.28 14.28c-.24-.72-.38-1.49-.38-2.28s.14-1.56.38-2.28V6.62H1.26C.46 8.22 0 10.05 0 12s.46 3.78 1.26 5.38l4.02-3.1z"/>
+            <path fill="#EA4335" d="M12 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C17.95 1.19 15.24 0 12 0 7.28 0 3.22 2.7 1.26 6.62l4.02 3.1c.95-2.85 3.6-4.97 6.72-4.97z"/>
+          </svg>
+          <span>Sign In</span>
+        </button>
+
+        <!-- Logged-In State -->
+        <div id="userProfilePill" class="hidden items-center gap-2 bg-white border border-stone-200 pl-1.5 pr-2.5 py-1 rounded-full shadow-sm">
+          <img id="userAvatar" src="" alt="User" class="w-6 h-6 rounded-full object-cover hidden" />
+          <span id="userDisplayName" class="text-xs font-bold text-[#111111] max-w-[110px] truncate"></span>
+          <button
+            onclick="logoutUser()"
+            class="text-[11px] font-bold text-rose-600 hover:text-rose-700 pl-1.5 border-l border-stone-200"
+          >
+            Logout
+          </button>
+        </div>
+
+        <a href="#workspace" class="bg-[#111111] hover:bg-stone-800 text-white text-xs font-semibold px-4 py-2 rounded-full transition shadow-sm">
           Start Scanning
         </a>
       </div>
@@ -389,20 +417,36 @@
     </div>
   </footer>
 
-  <script>
-    const ACTIVE_MODEL = 'gemini-3.5-flash-lite';
-    const DUMMY_BASE64 = 'iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNkYAAAAAYAAjCB0C8AAAAASUVORK5CYII=';
-    let currentMode = 'food';
+  <!-- Firebase Auth + App Logic -->
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
+    import {
+      getAuth,
+      GoogleAuthProvider,
+      signInWithPopup,
+      signOut,
+      onAuthStateChanged
+    } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
 
-    const tabState = {
-      food: { base64: null, mime: null, dataUrl: null, note: '', resultHtml: '', planHtml: '' },
-      skin: { base64: null, mime: null, dataUrl: null, note: '', resultHtml: '', planHtml: '' }
+    const firebaseConfig = {
+      apiKey: "AIzaSyBbP5wDIi9qF2EgnOPYcLLVDg6YiPNwrzI",
+      authDomain: "careinai.firebaseapp.com",
+      projectId: "careinai",
+      storageBucket: "careinai.firebasestorage.app",
+      messagingSenderId: "556370578584",
+      appId: "1:556370578584:web:d45edd7bcdaa96b18994ed",
+      measurementId: "G-TCQGES0XD3"
     };
 
-    window.onload = () => {
-      loadUserProfile();
-      updateCalorieUI();
-    };
+    const app = initializeApp(firebaseConfig);
+    const auth = getAuth(app);
+    const provider = new GoogleAuthProvider();
+
+    let currentUserUid = null;
+
+    function getScopedKey(baseKey) {
+      return currentUserUid ? `${baseKey}_${currentUserUid}` : baseKey;
+    }
 
     function calculateDailyGoal(age, height, weight, goal) {
       const bmr = (10 * weight) + (6.25 * height) - (5 * age) + 5;
@@ -413,32 +457,156 @@
       return Math.max(1200, tdee);
     }
 
-    function saveUserProfile() {
-      const age = Number(document.getElementById('userAge').value) || 16;
-      const height = Number(document.getElementById('userHeight').value) || 170;
-      const weight = Number(document.getElementById('userWeight').value) || 55;
-      const goal = document.getElementById('userGoal').value;
-      const dailyLimit = calculateDailyGoal(age, height, weight, goal);
-
-      localStorage.setItem('carein_profile', JSON.stringify({ age, height, weight, goal, dailyLimit }));
-      updateCalorieUI();
-      showStatus(`Profile saved. Daily calorie target: ${dailyLimit} kcal (Age ${age}).`, 'success');
-    }
-
     function loadUserProfile() {
-      const saved = JSON.parse(localStorage.getItem('carein_profile') || localStorage.getItem('qorva_profile') || 'null');
+      const saved = JSON.parse(
+        localStorage.getItem(getScopedKey('carein_profile')) ||
+        localStorage.getItem('carein_profile') ||
+        'null'
+      );
       if (saved) {
         document.getElementById('userAge').value = saved.age;
         document.getElementById('userHeight').value = saved.height;
         document.getElementById('userWeight').value = saved.weight;
         document.getElementById('userGoal').value = saved.goal;
       } else {
-        saveUserProfile();
+        saveUserProfile(true);
       }
     }
 
     function getProfile() {
-      return JSON.parse(localStorage.getItem('carein_profile') || localStorage.getItem('qorva_profile')) || {
+      return JSON.parse(
+        localStorage.getItem(getScopedKey('carein_profile')) ||
+        localStorage.getItem('carein_profile')
+      ) || {
+        age: 16, height: 170, weight: 55, goal: 'weight_gain', dailyLimit: 2200
+      };
+    }
+
+    function updateCalorieUI() {
+      const profile = getProfile();
+      const kcal = Number(localStorage.getItem(getScopedKey('carein_today_kcal')) || 0);
+      const count = Number(localStorage.getItem(getScopedKey('carein_today_count')) || 0);
+      const limit = profile.dailyLimit || 2200;
+      const percent = Math.min((kcal / limit) * 100, 100);
+
+      document.getElementById('todayCalories').innerText = kcal.toLocaleString();
+      document.getElementById('dailyGoalDisplay').innerText = limit.toLocaleString();
+      document.getElementById('scanCountLabel').innerText = `${count} meal${count === 1 ? '' : 's'} logged today`;
+
+      const bar = document.getElementById('calorieBar');
+      const warning = document.getElementById('overLimitWarning');
+      bar.style.width = `${percent}%`;
+
+      if (kcal > limit) {
+        bar.className = 'h-full bg-gradient-to-r from-rose-500 to-red-600 transition-all duration-500 rounded-full';
+        warning.classList.remove('hidden');
+        document.getElementById('overLimitText').innerText = `Notice: You have exceeded your ${limit} kcal daily target by ${kcal - limit} kcal.`;
+      } else {
+        bar.className = 'h-full bg-gradient-to-r from-orange-500 to-emerald-500 transition-all duration-500 rounded-full';
+        warning.classList.add('hidden');
+      }
+    }
+
+    window.saveUserProfile = function(silent = false) {
+      const age = Number(document.getElementById('userAge').value) || 16;
+      const height = Number(document.getElementById('userHeight').value) || 170;
+      const weight = Number(document.getElementById('userWeight').value) || 55;
+      const goal = document.getElementById('userGoal').value;
+      const dailyLimit = calculateDailyGoal(age, height, weight, goal);
+      const payload = JSON.stringify({ age, height, weight, goal, dailyLimit });
+
+      localStorage.setItem(getScopedKey('carein_profile'), payload);
+      if (!currentUserUid) localStorage.setItem('carein_profile', payload);
+
+      updateCalorieUI();
+      if (!silent) {
+        showStatus(`Profile saved. Daily calorie target: ${dailyLimit} kcal (Age ${age}).`, 'success');
+      }
+    };
+
+    window.logCalories = function(kcal) {
+      const kcalKey = getScopedKey('carein_today_kcal');
+      const countKey = getScopedKey('carein_today_count');
+      localStorage.setItem(kcalKey, Number(localStorage.getItem(kcalKey) || 0) + kcal);
+      localStorage.setItem(countKey, Number(localStorage.getItem(countKey) || 0) + 1);
+      updateCalorieUI();
+    };
+
+    window.resetTodayLog = function() {
+      localStorage.setItem(getScopedKey('carein_today_kcal'), 0);
+      localStorage.setItem(getScopedKey('carein_today_count'), 0);
+      updateCalorieUI();
+    };
+
+    window.signInWithGoogle = async function() {
+      try {
+        await signInWithPopup(auth, provider);
+      } catch (err) {
+        showStatus(`Sign-in error: ${err.message}`, 'error');
+      }
+    };
+
+    window.logoutUser = async function() {
+      try {
+        await signOut(auth);
+        showStatus('You have been signed out.', 'info');
+      } catch (err) {
+        showStatus(`Logout error: ${err.message}`, 'error');
+      }
+    };
+
+    onAuthStateChanged(auth, (user) => {
+      const signInBtn = document.getElementById('signInBtn');
+      const profilePill = document.getElementById('userProfilePill');
+      const avatar = document.getElementById('userAvatar');
+      const nameEl = document.getElementById('userDisplayName');
+
+      if (user) {
+        currentUserUid = user.uid;
+        signInBtn.classList.add('hidden');
+        profilePill.classList.remove('hidden');
+        profilePill.classList.add('flex');
+        nameEl.innerText = user.displayName || user.email || 'Account';
+
+        if (user.photoURL) {
+          avatar.src = user.photoURL;
+          avatar.classList.remove('hidden');
+        } else {
+          avatar.classList.add('hidden');
+        }
+      } else {
+        currentUserUid = null;
+        signInBtn.classList.remove('hidden');
+        profilePill.classList.add('hidden');
+        profilePill.classList.remove('flex');
+        avatar.classList.add('hidden');
+        nameEl.innerText = '';
+      }
+
+      loadUserProfile();
+      updateCalorieUI();
+    });
+
+    window.addEventListener('DOMContentLoaded', () => {
+      loadUserProfile();
+      updateCalorieUI();
+    });
+  </script>
+
+  <!-- Core Scanner & Planner Script -->
+  <script>
+    const ACTIVE_MODEL = 'gemini-3.5-flash-lite';
+    const DUMMY_BASE64 = 'iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNkYAAAAAYAAjCB0C8AAAAASUVORK5CYII=';
+    let currentMode = 'food';
+
+    const tabState = {
+      food: { base64: null, mime: null, dataUrl: null, note: '', resultHtml: '', planHtml: '' },
+      skin: { base64: null, mime: null, dataUrl: null, note: '', resultHtml: '', planHtml: '' }
+    };
+
+    function getActiveProfile() {
+      if (typeof window.getProfile === 'function') return window.getProfile();
+      return JSON.parse(localStorage.getItem('carein_profile')) || {
         age: 16, height: 170, weight: 55, goal: 'weight_gain', dailyLimit: 2200
       };
     }
@@ -559,7 +727,7 @@
       if (!active.base64) return showStatus('Please upload an image before running analysis.', 'error');
 
       const extraNote = document.getElementById('extraNote').value.trim();
-      const profile = getProfile();
+      const profile = getActiveProfile();
       const btn = document.getElementById('analyzeBtn');
 
       btn.disabled = true;
@@ -624,7 +792,7 @@
         document.getElementById('emptyState').classList.add('hidden');
 
         if (currentMode === 'food') {
-          logCalories(Number(parsed.caloriesNumber) || 0);
+          if (typeof window.logCalories === 'function') window.logCalories(Number(parsed.caloriesNumber) || 0);
           renderFoodResult(parsed);
         } else {
           renderSkinResult(parsed);
@@ -638,7 +806,7 @@
     }
 
     async function generateAutoPlan(type) {
-      const profile = getProfile();
+      const profile = getActiveProfile();
       const btn = document.getElementById(type === 'diet' ? 'dietPlanBtn' : 'skinPlanBtn');
       const originalBtnHtml = btn.innerHTML;
 
@@ -769,43 +937,6 @@
       } finally {
         btn.disabled = false;
         btn.innerHTML = originalBtnHtml;
-      }
-    }
-
-    function logCalories(kcal) {
-      localStorage.setItem('carein_today_kcal', Number(localStorage.getItem('carein_today_kcal') || 0) + kcal);
-      localStorage.setItem('carein_today_count', Number(localStorage.getItem('carein_today_count') || 0) + 1);
-      updateCalorieUI();
-    }
-
-    function resetTodayLog() {
-      localStorage.setItem('carein_today_kcal', 0);
-      localStorage.setItem('carein_today_count', 0);
-      updateCalorieUI();
-    }
-
-    function updateCalorieUI() {
-      const profile = getProfile();
-      const kcal = Number(localStorage.getItem('carein_today_kcal') || localStorage.getItem('qorva_today_kcal') || 0);
-      const count = Number(localStorage.getItem('carein_today_count') || localStorage.getItem('qorva_today_count') || 0);
-      const limit = profile.dailyLimit || 2200;
-      const percent = Math.min((kcal / limit) * 100, 100);
-
-      document.getElementById('todayCalories').innerText = kcal.toLocaleString();
-      document.getElementById('dailyGoalDisplay').innerText = limit.toLocaleString();
-      document.getElementById('scanCountLabel').innerText = `${count} meal${count === 1 ? '' : 's'} logged today`;
-
-      const bar = document.getElementById('calorieBar');
-      const warning = document.getElementById('overLimitWarning');
-      bar.style.width = `${percent}%`;
-
-      if (kcal > limit) {
-        bar.className = 'h-full bg-gradient-to-r from-rose-500 to-red-600 transition-all duration-500 rounded-full';
-        warning.classList.remove('hidden');
-        document.getElementById('overLimitText').innerText = `Notice: You have exceeded your ${limit} kcal daily target by ${kcal - limit} kcal.`;
-      } else {
-        bar.className = 'h-full bg-gradient-to-r from-orange-500 to-emerald-500 transition-all duration-500 rounded-full';
-        warning.classList.add('hidden');
       }
     }
 
