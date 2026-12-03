@@ -1,23 +1,32 @@
 <!DOCTYPE html>
 <html lang="en" class="scroll-smooth">
 <head>
+  <!-- Google Tag Manager -->
+  <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-N9XPJ27J"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+  </script>
+  <!-- End Google Tag Manager -->
+
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
   <!-- SEO Meta Tags -->
-  <title>Qorva.ai — Precision Calorie, Diet &amp; Skincare Intelligence</title>
-  <meta name="description" content="Qorva.ai is a free AI platform for instant food calorie analysis, age-personalized diet planning, and dermatologist-grade skincare guidance." />
-  <meta name="keywords" content="Qorva.ai, AI calorie counter, food calorie scanner, skincare advisor, personalized diet planner, age-safe skincare routine" />
+  <title>Carein.ai — Precision Calorie, Diet &amp; Skincare Intelligence</title>
+  <meta name="description" content="Carein.ai is a free AI platform for instant food calorie analysis, age-personalized diet planning, and dermatologist-grade skincare guidance." />
+  <meta name="keywords" content="Carein.ai, AI calorie counter, food calorie scanner, skincare advisor, personalized diet planner, age-safe skincare routine" />
   <meta name="author" content="Bhavesh Rameshwar Patil" />
   <meta name="robots" content="index, follow" />
 
   <!-- Open Graph / Social Share Preview -->
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://snapvibeai.onrender.com/" />
-  <meta property="og:title" content="Qorva.ai — Precision Calorie &amp; Skincare AI" />
-  <meta property="og:description" content="Scan meals for instant calorie breakdowns, build age-personalized diet plans, and discover safe skincare routines with Qorva.ai." />
+  <meta property="og:title" content="Carein.ai — Precision Calorie &amp; Skincare AI" />
+  <meta property="og:description" content="Scan meals for instant calorie breakdowns, build age-personalized diet plans, and discover safe skincare routines with Carein.ai." />
 
-  <!-- Professional Geometric Q SVG Favicon -->
+  <!-- Custom SVG Favicon -->
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23111111'/%3E%3Ccircle cx='31' cy='30' r='15' fill='none' stroke='%23FAF9F6' stroke-width='5.5'/%3E%3Cpath d='M39 38L49 48' stroke='%23EA580C' stroke-width='6' stroke-linecap='round'/%3E%3C/svg%3E" />
 
   <script src="https://cdn.tailwindcss.com"></script>
@@ -58,14 +67,13 @@
 
   <!-- Top Announcement Bar -->
   <div class="bg-[#111111] text-stone-300 text-[11px] sm:text-xs py-2 px-4 text-center font-medium">
-    <span>Introducing Qorva.ai — Age-personalized nutrition and skincare intelligence, built for everyday clarity.</span>
+    <span>Introducing Carein.ai — Age-personalized nutrition and skincare intelligence, built for everyday clarity.</span>
     <a href="#workspace" class="ml-2 text-orange-400 hover:text-orange-300 underline underline-offset-2 font-semibold">Launch App →</a>
   </div>
 
-  <!-- Clean Sticky Navbar (Only How it Works + CTA) -->
+  <!-- Clean Sticky Navbar -->
   <nav class="sticky top-0 z-40 bg-[#FAF9F6]/85 backdrop-blur-md border-b border-stone-200/80">
     <div class="max-w-6xl mx-auto px-4 sm:px-6 py-3.5 flex items-center justify-between gap-4">
-      <!-- New Professional Qorva.ai Logo -->
       <a href="#" class="flex items-center gap-2.5 group">
         <div class="w-9 h-9 rounded-xl bg-[#111111] flex items-center justify-center shadow-sm group-hover:scale-105 transition">
           <svg class="w-5 h-5" viewBox="0 0 32 32" fill="none">
@@ -73,10 +81,9 @@
             <path d="M19.8 19.5L25.5 25.2" stroke="#EA580C" stroke-width="3.2" stroke-linecap="round"/>
           </svg>
         </div>
-        <span class="text-lg font-extrabold tracking-tight text-[#111111]">Qorva<span class="text-orange-600">.ai</span></span>
+        <span class="text-lg font-extrabold tracking-tight text-[#111111]">Carein<span class="text-orange-600">.ai</span></span>
       </a>
 
-      <!-- Single Clean Nav Link -->
       <div class="flex items-center gap-6">
         <a href="#how-it-works" class="text-xs font-semibold text-stone-600 hover:text-[#111111] transition">How it Works</a>
         <a href="#workspace" class="bg-[#111111] hover:bg-stone-800 text-white text-xs font-semibold px-4 py-2.5 rounded-full transition shadow-sm">
@@ -108,7 +115,7 @@
   <!-- Main Workspace -->
   <main id="workspace" class="max-w-6xl w-full mx-auto px-4 sm:px-6 py-10 space-y-8 flex-1">
 
-    <!-- Single Mode Switcher (Appears Only Once on the Page) -->
+    <!-- Single Mode Switcher -->
     <div class="flex justify-center">
       <div class="inline-grid grid-cols-2 gap-1.5 bg-stone-200/75 p-1.5 rounded-full border border-stone-200 w-full max-w-md">
         <button id="tabFood" onclick="switchMode('food')" class="py-2.5 px-4 rounded-full font-bold text-xs sm:text-sm transition bg-[#111111] text-white shadow-sm">
@@ -186,13 +193,12 @@
 
     <!-- MAIN SCANNER & ANALYSIS WORKSPACE -->
     <section class="grid grid-cols-1 lg:grid-cols-12 gap-6">
-      <!-- Left Upload Card -->
       <div class="lg:col-span-4 surface-card rounded-3xl p-5 sm:p-6 space-y-4 h-fit">
         <div>
           <span id="scannerBadge" class="text-[10px] font-bold uppercase tracking-widest text-orange-600">01 • Visual Scanner</span>
           <h3 id="scannerTitle" class="text-lg font-extrabold text-[#111111] mt-0.5">Scan Your Meal</h3>
           <p id="modeDesc" class="text-xs text-stone-500 leading-relaxed mt-1">
-            Upload a clear meal photo. Qorva.ai calculates ingredient-level calories, highlights the highest-calorie item, and provides age-tailored advice.
+            Upload a clear meal photo. Carein.ai calculates ingredient-level calories, highlights the highest-calorie item, and provides age-tailored advice.
           </p>
         </div>
 
@@ -233,19 +239,16 @@
         <div id="statusBox" class="hidden p-3.5 rounded-2xl text-xs font-semibold"></div>
       </div>
 
-      <!-- Right Professional Analysis Panel (Redesigned Empty State) -->
       <div class="lg:col-span-8 space-y-4">
         <div id="emptyState" class="surface-card rounded-3xl overflow-hidden flex flex-col justify-between min-h-[420px]">
-          <!-- Panel Header -->
           <div class="px-6 py-4 border-b border-stone-100 flex items-center justify-between bg-[#FAF9F6]/70">
             <div class="flex items-center gap-2">
               <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
-              <span class="text-[11px] font-bold uppercase tracking-widest text-stone-600">Qorva Intelligence Output</span>
+              <span class="text-[11px] font-bold uppercase tracking-widest text-stone-600">Carein Intelligence Output</span>
             </div>
             <span class="text-[11px] font-semibold text-stone-400">Awaiting Input</span>
           </div>
 
-          <!-- Center Stage -->
           <div class="p-8 sm:p-10 subtle-grid flex-1 flex flex-col items-center justify-center text-center space-y-6">
             <div class="w-14 h-14 rounded-2xl bg-[#111111] text-white flex items-center justify-center shadow-md">
               <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
@@ -260,7 +263,6 @@
               </p>
             </div>
 
-            <!-- Structured Preview Pillars -->
             <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 w-full max-w-xl pt-2 text-left">
               <div class="bg-white/95 border border-stone-200 rounded-2xl p-4 space-y-1 shadow-sm">
                 <span class="text-[10px] font-bold uppercase tracking-wider text-orange-600">Step 01</span>
@@ -285,9 +287,8 @@
       </div>
     </section>
 
-    <!-- BUILT-IN AUTO PLANNER (Changes automatically with Active Tab) -->
+    <!-- BUILT-IN AUTO PLANNER -->
     <section id="integratedAutoSection" class="surface-card rounded-3xl p-6 sm:p-8 space-y-5">
-      <!-- Food Tab: Age-Based Diet Planner -->
       <div id="foodDietPlannerBox" class="space-y-4">
         <div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
           <div class="space-y-1">
@@ -308,7 +309,6 @@
         </div>
       </div>
 
-      <!-- Skin Tab: Age-Based Skin Routine -->
       <div id="skinRoutinePlannerBox" class="hidden space-y-4">
         <div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
           <div class="space-y-1">
@@ -373,7 +373,7 @@
               <path d="M19.8 19.5L25.5 25.2" stroke="#EA580C" stroke-width="3.4" stroke-linecap="round"/>
             </svg>
           </div>
-          <span class="font-bold text-[#111111]">Qorva.ai</span>
+          <span class="font-bold text-[#111111]">Carein.ai</span>
           <span class="text-stone-400">• Built for You</span>
         </div>
         <p class="text-[11px] text-stone-400 text-center sm:text-right">
@@ -381,7 +381,6 @@
         </p>
       </div>
 
-      <!-- Single Subtle Founder Credit Line -->
       <div class="border-t border-stone-100 pt-4 text-center">
         <p class="text-[10px] text-stone-400 tracking-wide">
           Made by Bhavesh Rameshwar Patil — a 16-year-old builder on a mission to make everyday health and skincare effortless through AI.
@@ -421,13 +420,13 @@
       const goal = document.getElementById('userGoal').value;
       const dailyLimit = calculateDailyGoal(age, height, weight, goal);
 
-      localStorage.setItem('qorva_profile', JSON.stringify({ age, height, weight, goal, dailyLimit }));
+      localStorage.setItem('carein_profile', JSON.stringify({ age, height, weight, goal, dailyLimit }));
       updateCalorieUI();
       showStatus(`Profile saved. Daily calorie target: ${dailyLimit} kcal (Age ${age}).`, 'success');
     }
 
     function loadUserProfile() {
-      const saved = JSON.parse(localStorage.getItem('qorva_profile') || 'null');
+      const saved = JSON.parse(localStorage.getItem('carein_profile') || localStorage.getItem('qorva_profile') || 'null');
       if (saved) {
         document.getElementById('userAge').value = saved.age;
         document.getElementById('userHeight').value = saved.height;
@@ -439,7 +438,7 @@
     }
 
     function getProfile() {
-      return JSON.parse(localStorage.getItem('qorva_profile')) || {
+      return JSON.parse(localStorage.getItem('carein_profile') || localStorage.getItem('qorva_profile')) || {
         age: 16, height: 170, weight: 55, goal: 'weight_gain', dailyLimit: 2200
       };
     }
@@ -468,7 +467,7 @@
         scannerBadge.innerText = '01 • Visual Scanner';
         scannerBadge.className = 'text-[10px] font-bold uppercase tracking-widest text-orange-600';
         scannerTitle.innerText = 'Scan Your Meal';
-        desc.innerText = 'Upload a clear meal photo. Qorva.ai calculates ingredient-level calories, highlights the highest-calorie item, and provides age-tailored advice.';
+        desc.innerText = 'Upload a clear meal photo. Carein.ai calculates ingredient-level calories, highlights the highest-calorie item, and provides age-tailored advice.';
         noteLabel.innerText = 'Optional Context (Portion size or details)';
         extraNote.placeholder = 'e.g. 2 flatbreads, 1 bowl cottage cheese...';
       } else {
@@ -480,7 +479,7 @@
         scannerBadge.innerText = '01 • Skin Scanner';
         scannerBadge.className = 'text-[10px] font-bold uppercase tracking-widest text-emerald-700';
         scannerTitle.innerText = 'Scan Your Skin';
-        desc.innerText = 'Upload a well-lit skin photo. Qorva.ai identifies visible concerns and recommends 6 age-safe, accessible skincare products and a routine.';
+        desc.innerText = 'Upload a well-lit skin photo. Carein.ai identifies visible concerns and recommends 6 age-safe, accessible skincare products and a routine.';
         noteLabel.innerText = 'Optional Context (Skin type or budget)';
         extraNote.placeholder = 'e.g. Oily skin, breakouts, budget under ₹500...';
       }
@@ -565,7 +564,7 @@
 
       btn.disabled = true;
       btn.innerHTML = '<div class="loader-light"></div><span>Analyzing...</span>';
-      showStatus('Qorva.ai is analyzing your image...', 'info');
+      showStatus('Carein.ai is analyzing your image...', 'info');
 
       const prompt = currentMode === 'food'
         ? `You are a precision nutritionist AI. Analyze the food in this image. Respond strictly in clear, professional English.
@@ -645,7 +644,7 @@
 
       btn.disabled = true;
       btn.innerHTML = '<div class="loader-light"></div><span>Building Plan...</span>';
-      showStatus('Qorva.ai is building your personalized plan...', 'info', 'plannerStatus');
+      showStatus('Carein.ai is building your personalized plan...', 'info', 'plannerStatus');
 
       const prompt = type === 'diet'
         ? `Ignore the blank image. You are an expert nutritionist. Create a practical 1-day meal plan strictly in clear English.
@@ -774,21 +773,21 @@
     }
 
     function logCalories(kcal) {
-      localStorage.setItem('qorva_today_kcal', Number(localStorage.getItem('qorva_today_kcal') || 0) + kcal);
-      localStorage.setItem('qorva_today_count', Number(localStorage.getItem('qorva_today_count') || 0) + 1);
+      localStorage.setItem('carein_today_kcal', Number(localStorage.getItem('carein_today_kcal') || 0) + kcal);
+      localStorage.setItem('carein_today_count', Number(localStorage.getItem('carein_today_count') || 0) + 1);
       updateCalorieUI();
     }
 
     function resetTodayLog() {
-      localStorage.setItem('qorva_today_kcal', 0);
-      localStorage.setItem('qorva_today_count', 0);
+      localStorage.setItem('carein_today_kcal', 0);
+      localStorage.setItem('carein_today_count', 0);
       updateCalorieUI();
     }
 
     function updateCalorieUI() {
       const profile = getProfile();
-      const kcal = Number(localStorage.getItem('qorva_today_kcal') || 0);
-      const count = Number(localStorage.getItem('qorva_today_count') || 0);
+      const kcal = Number(localStorage.getItem('carein_today_kcal') || localStorage.getItem('qorva_today_kcal') || 0);
+      const count = Number(localStorage.getItem('carein_today_count') || localStorage.getItem('qorva_today_count') || 0);
       const limit = profile.dailyLimit || 2200;
       const percent = Math.min((kcal / limit) * 100, 100);
 
