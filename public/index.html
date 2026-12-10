@@ -596,6 +596,7 @@
   <!-- Core Scanner & Planner Script -->
   <script>
     const ACTIVE_MODEL = 'gemini-3.5-flash-lite';
+    const AMAZON_TAG = 'careinai-21';
     const DUMMY_BASE64 = 'iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNkYAAAAAYAAjCB0C8AAAAASUVORK5CYII=';
     let currentMode = 'food';
 
@@ -1027,7 +1028,7 @@
               <p class="text-[11px] text-amber-900 bg-amber-50 border border-amber-200/70 p-2 rounded-xl">${p.bestOfferTip}</p>
             </div>
             <div class="px-4 pb-4 grid grid-cols-3 gap-1.5">
-              <a href="https://www.amazon.in/s?k=${q}" target="_blank" class="text-center text-[11px] font-bold bg-[#111111] hover:bg-stone-800 text-white py-2 rounded-full transition">Amazon</a>
+              <a href="https://www.amazon.in/s?k=${q}&tag=${AMAZON_TAG}" target="_blank" class="text-center text-[11px] font-bold bg-[#111111] hover:bg-stone-800 text-white py-2 rounded-full transition">Amazon</a>
               <a href="https://www.nykaa.com/search/result/?q=${q}" target="_blank" class="text-center text-[11px] font-bold bg-pink-600 hover:bg-pink-700 text-white py-2 rounded-full transition">Nykaa</a>
               <a href="https://www.flipkart.com/search?q=${q}" target="_blank" class="text-center text-[11px] font-bold bg-blue-600 hover:bg-blue-700 text-white py-2 rounded-full transition">Flipkart</a>
             </div>
